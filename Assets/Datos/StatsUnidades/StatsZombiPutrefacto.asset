@@ -20,3 +20,4 @@ MonoBehaviour:
   ataque: 35
   armadura: 40
   vel_movimiento: 0
+  vel_ataque: 0
