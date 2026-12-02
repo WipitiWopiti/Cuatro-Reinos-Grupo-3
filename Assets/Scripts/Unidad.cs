@@ -19,7 +19,9 @@ public class Unidad : MonoBehaviour
 
     public bool muerto = false;
 
-    public int equipo = -1;
+    public int jugadorAlQuePertenece = -1;
+
+    public List<Unidad> enemigos = new List<Unidad>()
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -46,7 +48,7 @@ public class Unidad : MonoBehaviour
 
     void atacar()
     {
-        if (objetivo.equipo != equipo)
+        if (objetivo.jugadorAlQuePertenece != jugadorAlQuePertenece )
         {
             int danio = Mathf.Max(0, ataque - objetivo.armadura);
             objetivo.recibirDanio(danio);
@@ -86,5 +88,13 @@ public class Unidad : MonoBehaviour
         {
             transform.position = Vector3.MoveTowards( transform.position, objetivo.transform.position, vel_movimiento * Time.deltaTime);
         };
+    }
+
+    void buscarEnemigo(int jugadorAlQuePertenece, int objetivo.jugadorAlQuePertenece)
+    {
+        if (jugadorAlQuePertenece != objetivo.jugadorAlQuePertenece)
+        {
+            enemigos.Add(objetivo)
+        }
     }
 }
