@@ -87,7 +87,7 @@ public class Unidad : MonoBehaviour
     void recibirDanio(int danio)
     {   
         vidaActual -= danio;
-        Debug.Log("Vida actual de " + nombre + ": " + vidaActual);
+        // Debug.Log("Vida actual de " + nombre + ": " + vidaActual);
         if (vidaActual <= 0)
         {
             vidaActual = 0;
