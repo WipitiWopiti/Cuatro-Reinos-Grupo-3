@@ -87,13 +87,13 @@ public class Unidad : MonoBehaviour
     void recibirDanio(int danio)
     {   
         vidaActual -= danio;
-        // Debug.Log("Vida actual de " + nombre + ": " + vidaActual);
+        Debug.Log("Vida actual de " + nombre + ": " + vidaActual);
         if (vidaActual <= 0)
         {
             vidaActual = 0;
             muerto = true;
             Destroy(gameObject);
-            // Debug.Log("Combate terminado");
+            Debug.Log("Combate terminado");
         }
     }
 
@@ -135,7 +135,8 @@ public class Unidad : MonoBehaviour
             float distancia = Vector3.Distance(transform.position, enemigo.transform.position);
             if (enemigo_mas_cercano == null)
             {
-                if (jugadorAlQuePertenece != enemigo.jugadorAlQuePertenece && distancia <= rango_ataque)
+                // if (jugadorAlQuePertenece != enemigo.jugadorAlQuePertenece && distancia <= rango_ataque)
+                if (jugadorAlQuePertenece != enemigo.jugadorAlQuePertenece)
                 {
                     enemigo_mas_cercano = enemigo;
                     distancia_unidad_cercana = distancia;

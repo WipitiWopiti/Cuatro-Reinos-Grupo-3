@@ -19,5 +19,5 @@ MonoBehaviour:
   vida: 440
   ataque: 60
   armadura: 20
-  vel_movimiento: 0
+  vel_movimiento: 4
   vel_ataque: 0
