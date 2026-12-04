@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3094163278654382554}
   - component: {fileID: 2082160095146844701}
   - component: {fileID: 832967899575051582}
+  - component: {fileID: -2839523969289905642}
   m_Layer: 0
   m_Name: SangijuelaPantanosa
   m_TagString: Untagged
@@ -127,7 +128,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Unidad
   stats: {fileID: 11400000, guid: 419119df12d6cb744957b7b5b185be00, type: 2}
-  objetivo: {fileID: 0}
   nombre: 
   tier: 0
   rol: 
@@ -140,7 +140,9 @@ MonoBehaviour:
   rango_ataque: 1.5
   tiempoUltimoAtaque: 0
   muerto: 0
-  equipo: 1
+  jugadorAlQuePertenece: -1
+  enemigos_lista: []
+  objetivo: {fileID: 0}
 --- !u!54 &832967899575051582
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -168,3 +170,25 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!195 &-2839523969289905642
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8580111696984097410}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 1
+  m_BaseOffset: 0.5
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
