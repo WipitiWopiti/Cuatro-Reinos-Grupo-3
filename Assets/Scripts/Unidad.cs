@@ -17,6 +17,8 @@ public class Unidad : MonoBehaviour
     public float rango_ataque = 0;
     public float tiempoUltimoAtaque = 0;
 
+    public UnityEngine.AI.NavMeshAgent agent; 
+
     public bool muerto = false;
 
     public int jugadorAlQuePertenece = -1;
@@ -117,7 +119,7 @@ public class Unidad : MonoBehaviour
             float distancia = Vector3.Distance(transform.position, objetivo.transform.position);
             if (distancia > rango_ataque)
             {
-                transform.position = Vector3.MoveTowards(transform.position, objetivo.transform.position, vel_movimiento * Time.deltaTime);
+                agent.SetDestination(objetivo.transform.position);
             }
         }
 
