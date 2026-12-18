@@ -16,6 +16,7 @@ public class Unidad : MonoBehaviour
     public float vel_ataque;
     public float rango_ataque = 0;
     public float tiempoUltimoAtaque = 0;
+    public bool EnCombate = false;
 
     public UnityEngine.AI.NavMeshAgent agent; 
 
@@ -35,19 +36,21 @@ public class Unidad : MonoBehaviour
         rol = stats.rol;
         rasgo = stats.rasgo;
         vidaActual = stats.vida;
+        int vidaMax = vidaActual;
         ataque = stats.ataque;
         armadura = stats.armadura;
         vel_movimiento = stats.vel_movimiento;
         vel_ataque = stats.vel_ataque;
+        Transform barra_vida_unidad = transform.Find("BarraVida");
 
-        Transform barra_vida = transform.Find("BarraVida");
-
-        if (barra_vida != null)
+        if (barra_vida_unidad != null)
         {
-            Color rojo = new Color(0.8f, 0.2f, 0.2f, 1f);
             // REVISAR EQUIPO
-            Renderer bv = barra_vida.GetComponent<Renderer>();
-            bv.material.color = rojo;
+            Renderer bv = barra_vida_unidad.GetComponent<Renderer>();
+            if (jugadorAlQuePertenece == 1)
+            {
+                bv.material.color = Color.red;
+            }
         }
 
         // Debug.Log("La velocidad de ataque de " + nombre + " es de " + rango_ataque);
@@ -82,6 +85,11 @@ public class Unidad : MonoBehaviour
         }
     }
 
+    void actualizarTamanoBV()
+    {
+        barra_vida_unidad.transform.z = (float)vidaActual / vidaMax;
+    }
+
     void atacar()
     {
         if (objetivo.jugadorAlQuePertenece != jugadorAlQuePertenece )
@@ -100,6 +108,7 @@ public class Unidad : MonoBehaviour
     {   
         vidaActual -= danio;
         // Debug.Log("Vida actual de " + nombre + ": " + vidaActual);
+        actualizarTamanoBV();
         if (vidaActual <= 0)
         {
             vidaActual = 0;
@@ -122,6 +131,7 @@ public class Unidad : MonoBehaviour
             }
         }
     }
+    
     void moverse()
     {
         if (objetivo != null)

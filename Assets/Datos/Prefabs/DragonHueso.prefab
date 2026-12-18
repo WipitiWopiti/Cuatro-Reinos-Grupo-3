@@ -142,7 +142,7 @@ MonoBehaviour:
   tiempoUltimoAtaque: 0
   agent: {fileID: 0}
   muerto: 0
-  jugadorAlQuePertenece: -1
+  jugadorAlQuePertenece: 1
   enemigos_lista: []
   objetivo: {fileID: 0}
 --- !u!54 &7675845390040854833
@@ -207,7 +207,7 @@ GameObject:
   - component: {fileID: 3819657824114708089}
   - component: {fileID: 6804434935497620977}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: BarraVida
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
