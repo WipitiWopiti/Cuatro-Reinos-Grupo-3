@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2149080397390812494}
   - component: {fileID: 4055610583995833897}
   m_Layer: 0
-  m_Name: ZombiePutrefactoVida
+  m_Name: BarraVida
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

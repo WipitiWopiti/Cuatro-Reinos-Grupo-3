@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3334595035439012814}
   - component: {fileID: 6433833121853736364}
   m_Layer: 0
-  m_Name: CaballeroMuerteVida
+  m_Name: BarraVida
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

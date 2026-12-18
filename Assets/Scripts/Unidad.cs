@@ -40,6 +40,16 @@ public class Unidad : MonoBehaviour
         vel_movimiento = stats.vel_movimiento;
         vel_ataque = stats.vel_ataque;
 
+        Transform barra_vida = transform.Find("BarraVida");
+
+        if (barra_vida != null)
+        {
+            Color rojo = new Color(0.8f, 0.2f, 0.2f, 1f);
+            // REVISAR EQUIPO
+            Renderer bv = barra_vida.GetComponent<Renderer>();
+            bv.material.color = rojo;
+        }
+
         // Debug.Log("La velocidad de ataque de " + nombre + " es de " + rango_ataque);
     }
 

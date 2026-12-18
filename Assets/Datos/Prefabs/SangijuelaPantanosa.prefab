@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 128650429919478693}
   - component: {fileID: 3902041636532759545}
   m_Layer: 0
-  m_Name: SangijuelaPantanosa
+  m_Name: BarraVida
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
