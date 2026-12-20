@@ -140,6 +140,7 @@ MonoBehaviour:
   vel_ataque: 0
   rango_ataque: 6
   tiempoUltimoAtaque: 0
+  EnCombate: 0
   agent: {fileID: 0}
   muerto: 0
   jugadorAlQuePertenece: 1

@@ -28,6 +28,11 @@ public class Unidad : MonoBehaviour
 
     public Unidad objetivo = null;
 
+    int vidaMax;
+    Vector3 TamanoCompletoBV;
+
+    Transform barra_vida_unidad;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -36,16 +41,16 @@ public class Unidad : MonoBehaviour
         rol = stats.rol;
         rasgo = stats.rasgo;
         vidaActual = stats.vida;
-        int vidaMax = vidaActual;
+        vidaMax = vidaActual;
         ataque = stats.ataque;
         armadura = stats.armadura;
         vel_movimiento = stats.vel_movimiento;
         vel_ataque = stats.vel_ataque;
-        Transform barra_vida_unidad = transform.Find("BarraVida");
 
+        barra_vida_unidad = transform.Find("BarraVida");
         if (barra_vida_unidad != null)
         {
-            // REVISAR EQUIPO
+            TamanoCompletoBV = barra_vida_unidad.localScale;
             Renderer bv = barra_vida_unidad.GetComponent<Renderer>();
             if (jugadorAlQuePertenece == 1)
             {
@@ -87,7 +92,16 @@ public class Unidad : MonoBehaviour
 
     void actualizarTamanoBV()
     {
-        barra_vida_unidad.transform.z = (float)vidaActual / vidaMax;
+        Transform bv = transform.Find("BarraVida");
+        if (bv == null || vidaMax <= 0)
+        {
+            return;
+        }
+
+        float porcentaje = Mathf.Clamp01((float)vidaActual / vidaMax);
+        Vector3 escala = TamanoCompletoBV;
+        escala.x = TamanoCompletoBV.x * porcentaje;
+        bv.localScale = escala;
     }
 
     void atacar()
